@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeBank — Secure Payment (Protected)</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="brand"><span class="lock">🔒</span> SafeBank Pay</div>
+    <p class="subtitle">Enter your card details to complete the payment of <strong>$49.00</strong>.</p>
+
+    <form id="payForm">
+      <label for="name">Cardholder name</label>
+      <input id="name" name="name" autocomplete="cc-name" placeholder="Jane Doe" required>
+
+      <label for="card">Card number</label>
+      <input id="card" name="card" autocomplete="cc-number" inputmode="numeric"
+             placeholder="1234 5678 9012 3456" required>
+
+      <div class="row">
+        <div>
+          <label for="exp">Expiry</label>
+          <input id="exp" name="exp" autocomplete="cc-exp" placeholder="MM/YY" required>
+        </div>
+        <div>
+          <label for="cvc">CVC</label>
+          <input id="cvc" name="cvc" autocomplete="cc-csc" inputmode="numeric"
+                 placeholder="123" required>
+        </div>
+      </div>
+
+      <button type="submit">Pay $49.00</button>
+    </form>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    // DEFENSE 3 — Framebusting fallback.
+    // The server also sends `X-Frame-Options: DENY` and
+    // `Content-Security-Policy: frame-ancestors 'none'`, which modern
+    // browsers enforce before this page even renders. This script is a
+    // belt-and-suspenders check for very old browsers: if we ever find
+    // ourselves inside a frame, refuse to run.
+    if (window.top !== window.self) {
+      document.body.innerHTML =
+        '<div class="card"><div class="brand">🔒 SafeBank Pay</div>' +
+        '<p class="subtitle" style="color:#b00020">This page cannot be embedded in ' +
+        'another site for your security. Please visit SafeBank directly.</p></div>';
+      throw new Error('Framing blocked');
+    }
+
+    document.getElementById('payForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const r = document.getElementById('result');
+      r.className = 'result ok';
+      r.textContent = '✓ Payment processed securely by SafeBank.';
+    });
+  </script>
+</body>
+</html>
