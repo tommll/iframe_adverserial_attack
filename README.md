@@ -1,5 +1,7 @@
 # iframe Payment Attack — Demo (educational)
 
+<img width="1575" height="1156" alt="image" src="https://github.com/user-attachments/assets/3dc45b32-8829-4a0d-bd44-ab175bb75847" />
+
 A minimal, self-contained demonstration of the classic **iframe overlay /
 clickjacking attack** against a page where a user enters credit-card details,
 plus the standard defenses that stop it.
